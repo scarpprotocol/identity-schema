@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/acts/refusal.schema.json",
+  "title": "A refusal (3.8; 5.5)",
+  "description": "What the relying party receives in place of a signed deal. It gives no reason, and it never reveals the principal's limit.",
+  "type": "object",
+  "properties": {
+    "result": {
+      "const": "refused",
+      "description": "The offer was refused."
+    },
+    "offer": {
+      "$ref": "../common.schema.json#/$defs/Hash",
+      "description": "The fingerprint of the offer that was refused."
+    }
+  },
+  "required": [
+    "result",
+    "offer"
+  ],
+  "additionalProperties": false
+}

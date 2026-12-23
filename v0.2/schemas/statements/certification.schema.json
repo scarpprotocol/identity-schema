@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/statements/certification.schema.json",
+  "title": "A certification by an accredited or designated certifier (requirements 5, 12 and 14)",
+  "description": "Signed by the certifier. A certification states the certifier and the accreditation or designation behind it, the scheme and level, exactly what was certified, and for how long (5.2; requirement 5). A certification in one domain does not substitute for one in another. Shown before negotiation; a certification of data handling, on request (Table 7).",
+  "allOf": [
+    {
+      "$ref": "../common.schema.json#/$defs/StatementBase"
+    }
+  ],
+  "properties": {
+    "vct": {
+      "const": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/vct/certification"
+    },
+    "certifier_standing": {
+      "type": "string",
+      "description": "The accreditation or designation behind the certifier."
+    },
+    "scheme": {
+      "type": "string",
+      "description": "The published scheme the certification was made under."
+    },
+    "level": {
+      "type": "string",
+      "description": "The level, where the scheme has levels."
+    },
+    "period": {
+      "$ref": "../common.schema.json#/$defs/Period",
+      "description": "How long the certification lasts."
+    },
+    "subject_participant": {
+      "$ref": "../common.schema.json#/$defs/AgentRef",
+      "description": "The agent that was certified, where the certifier names one."
+    },
+    "certified": {
+      "description": "Exactly what was certified.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "An artifact, named by its hash (requirement 5).",
+          "properties": {
+            "kind": {
+              "const": "artifact",
+              "description": "An artifact was certified."
+            },
+            "artifact_hash": {
+              "$ref": "../common.schema.json#/$defs/Hash",
+              "description": "The hash of the certified artifact."
+            }
+          },
+          "required": [
+            "kind",
+            "artifact_hash"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "A deployment that runs the certified artifact, named by the certifier (requirement 5).",
+          "properties": {
+            "kind": {
+              "const": "deployment",
+              "description": "A deployment was certified."
+            },
+            "deployment": {
+              "type": "string",
+              "description": "Identifies the deployment."
+            },
+            "artifact_hash": {
+              "$ref": "../common.schema.json#/$defs/Hash",
+              "description": "The hash of the certified artifact that the deployment runs."
+            }
+          },
+          "required": [
+            "kind",
+            "deployment",
+            "artifact_hash"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "A certification within a class, such as a sensor certified as a medical monitor, or an instrument certified for the values it measures (requirements 1 and 5).",
+          "properties": {
+            "kind": {
+              "const": "within_class",
+              "description": "The participant was certified within its class."
+            },
+            "class": {
+              "$ref": "../common.schema.json#/$defs/CodeFromList",
+              "description": "The certified kind, from a published list."
+            },
+            "scope": {
+              "type": "string",
+              "description": "The limits within which the certification counts, such as the values an instrument measures."
+            }
+          },
+          "required": [
+            "kind",
+            "class"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "Data handling (requirement 12): the kinds of data certified, what the certification applies to, and what lies outside it. A promise that would lead a relying party to share more, such as deleting shared data after the session, counts only when the certification includes it.",
+          "properties": {
+            "kind": {
+              "const": "data_handling",
+              "description": "The handling of data was certified."
+            },
+            "data_kinds": {
+              "type": "array",
+              "items": {
+                "$ref": "../common.schema.json#/$defs/CodeFromList"
+              },
+              "minItems": 1,
+              "description": "The kinds of data the certification includes, such as health or payment card data."
+            },
+            "applies_to": {
+              "type": "object",
+              "properties": {
+                "agents": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "../common.schema.json#/$defs/AgentRef"
+                  },
+                  "description": "The agents the certifier names."
+                },
+                "deployment": {
+                  "type": "string",
+                  "description": "The deployment the certifier names."
+                }
+              },
+              "minProperties": 1,
+              "additionalProperties": false,
+              "description": "The agents or the deployment the certification applies to. An operator cannot extend it to another agent."
+            },
+            "outside_scope": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "What lies outside the certification, such as an outside model service."
+            },
+            "includes_controls": {
+              "type": "array",
+              "items": {
+                "$ref": "../common.schema.json#/$defs/CodeFromList"
+              },
+              "description": "Promises the certification includes, such as deleting shared data after the session."
+            }
+          },
+          "required": [
+            "kind",
+            "data_kinds",
+            "applies_to",
+            "outside_scope"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "A role in work shared among agents, under a published scheme, level and scope; the details of the test stay in the scheme (requirement 5).",
+          "properties": {
+            "kind": {
+              "const": "workflow_role",
+              "description": "A role in shared work was certified."
+            },
+            "role": {
+              "type": "string",
+              "enum": [
+                "member",
+                "coordinator",
+                "coordinator_of_coordinators"
+              ],
+              "description": "The role the agent was tested for."
+            }
+          },
+          "required": [
+            "kind",
+            "role"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "certifier_standing",
+    "scheme",
+    "period",
+    "certified"
+  ],
+  "unevaluatedProperties": false
+}

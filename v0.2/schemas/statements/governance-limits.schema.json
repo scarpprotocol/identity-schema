@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/statements/governance-limits.schema.json",
+  "title": "The limits the principal set, and the governance system it named (requirement 2)",
+  "description": "Signed by the certification authority from the record of the principal's enrollment. It attests that the principal set these limits, not that anything enforces them, so under 3.4 a relying party may use it to refuse but not as a reason to trust more. Shown before negotiation.",
+  "allOf": [
+    {
+      "$ref": "../common.schema.json#/$defs/StatementBase"
+    }
+  ],
+  "properties": {
+    "vct": {
+      "const": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/vct/governance-limits"
+    },
+    "principal": {
+      "$ref": "../common.schema.json#/$defs/PrincipalRef",
+      "description": "The principal that set the limits."
+    },
+    "data_categories": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.schema.json#/$defs/CodeFromList"
+      },
+      "description": "The kinds of data the agent may handle, in categories an unaffiliated counterparty can read, such as the legal categories of personal data."
+    },
+    "data_locations": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.schema.json#/$defs/Jurisdiction"
+      },
+      "description": "Where data may go."
+    },
+    "prohibited_actions": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.schema.json#/$defs/CodeFromList"
+      },
+      "description": "The actions the agent must never take."
+    },
+    "governance_system": {
+      "type": "object",
+      "description": "The governance system the principal named in its enrollment. That it actually governs the agent is a separate statement (governance-link).",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the governance system."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "principal",
+    "governance_system"
+  ],
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/provenance/provenance-record.schema.json",
+  "title": "An output's provenance record (requirement 7)",
+  "description": "Signed by the governance system that governs the participant, or for a sensor or data source that no governance system governs, by the source with a key its certification names (requirement 7; Appendix A); the signer must be recognizable to the relying party. It shows who produced the output, when, for whom it was meant and until when. It proves origin, not correctness, and it never states that an output met its conditions. This schema describes the record's content.",
+  "type": "object",
+  "properties": {
+    "output_hash": {
+      "$ref": "../common.schema.json#/$defs/Hash",
+      "description": "The hash of the output this record belongs to."
+    },
+    "conditions_commitment": {
+      "allOf": [
+        {
+          "$ref": "../common.schema.json#/$defs/Base64url"
+        }
+      ],
+      "description": "A commitment to the record of the conditions under which the output was produced. It reveals nothing about them, two outputs produced under the same conditions cannot be linked through it, and the producer can open it only to the record it was made for, to a party entitled to see that record. The identity layer defines the commitment, not the record."
+    },
+    "audience": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "Whom the output is meant for. Mandatory for an output offered for reliance."
+    },
+    "valid_from": {
+      "$ref": "../common.schema.json#/$defs/Time",
+      "description": "When the output may first be relied on. Mandatory for an output offered for reliance."
+    },
+    "valid_until": {
+      "$ref": "../common.schema.json#/$defs/Time",
+      "description": "When the output may no longer be relied on. Mandatory for an output offered for reliance."
+    },
+    "derived_from": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.schema.json#/$defs/Hash"
+      },
+      "description": "For an output derived from other outputs: their output hashes, so that it can be traced to its inputs."
+    },
+    "batch_inclusion": {
+      "type": "object",
+      "description": "(proposed) For high-rate outputs signed as a batch: the proof that this output's hash is included in the batch the signature is over.",
+      "properties": {
+        "batch_root": {
+          "$ref": "../common.schema.json#/$defs/Hash",
+          "description": "The hash at the top of the batch, which the signature is over."
+        },
+        "leaf_index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The position of this output in the batch."
+        },
+        "tree_size": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "How many outputs the batch holds."
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "$ref": "../common.schema.json#/$defs/Base64url"
+          },
+          "description": "The hashes that lead from this output to the top of the batch."
+        }
+      },
+      "required": [
+        "batch_root",
+        "leaf_index",
+        "tree_size",
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "trusted_time": {
+      "description": "A trusted time of signing: a timestamp token, or a transparency log's record of inclusion.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "timestamp": {
+              "$ref": "../common.schema.json#/$defs/TimestampToken",
+              "description": "A timestamp from a timestamp authority."
+            }
+          },
+          "required": [
+            "timestamp"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "log_inclusion": {
+              "type": "string",
+              "description": "The transparency log's record that the output was included, and when."
+            }
+          },
+          "required": [
+            "log_inclusion"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "output_hash",
+    "conditions_commitment",
+    "trusted_time"
+  ],
+  "additionalProperties": false,
+  "dependentRequired": {
+    "audience": [
+      "valid_until"
+    ],
+    "valid_until": [
+      "audience"
+    ]
+  }
+}

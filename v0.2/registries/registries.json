@@ -1,0 +1,234 @@
+{
+  "$comment": "Starting values for the coded fields of this schema. Sectors and standards bodies may add values in their own profiles where the paper says so.",
+  "participant_classes": {
+    "source": "Requirement 1. A starting set; a sector or a standards body may add classes.",
+    "principals": [
+      "person",
+      "organization",
+      "public_body"
+    ],
+    "acting_for_a_principal": [
+      "software_agent",
+      "ai_model",
+      "physical_machine",
+      "connected_device",
+      "data_source_static",
+      "data_source_streaming"
+    ]
+  },
+  "principal_kinds": {
+    "source": "3.4; requirement 1",
+    "values": [
+      "organization",
+      "person"
+    ]
+  },
+  "faces": {
+    "source": "Requirement 1; 5.6",
+    "values": [
+      "private",
+      "trader"
+    ]
+  },
+  "identifier_tiers": {
+    "source": "5.5",
+    "values": [
+      "verified",
+      "not_corroborated",
+      "none"
+    ]
+  },
+  "size_bands_usd": {
+    "source": "Appendix E.9",
+    "values": [
+      {
+        "code": "up_to_1000",
+        "upper": 1000
+      },
+      {
+        "code": "up_to_10000",
+        "upper": 10000
+      },
+      {
+        "code": "up_to_100000",
+        "upper": 100000
+      },
+      {
+        "code": "up_to_1000000",
+        "upper": 1000000
+      },
+      {
+        "code": "above_1000000",
+        "upper": null
+      }
+    ]
+  },
+  "record_entry_kinds": {
+    "source": "Requirement 3; 5.5",
+    "values": [
+      {
+        "code": "enrollment",
+        "signed_by": "certification authority",
+        "adverse": false
+      },
+      {
+        "code": "anchor_key_change",
+        "signed_by": "certification authority",
+        "adverse": false
+      },
+      {
+        "code": "certification_granted",
+        "signed_by": "certifier",
+        "adverse": false
+      },
+      {
+        "code": "certification_withdrawn",
+        "signed_by": "certifier",
+        "adverse": "only when withdrawn for cause"
+      },
+      {
+        "code": "licence_withdrawn",
+        "signed_by": "regulator",
+        "adverse": true
+      },
+      {
+        "code": "penalty_imposed",
+        "signed_by": "regulator",
+        "adverse": true
+      },
+      {
+        "code": "dispute_decided",
+        "signed_by": "court or dispute body named under requirement 15",
+        "adverse": "only when decided against the principal"
+      },
+      {
+        "code": "misrepresentation_finding",
+        "signed_by": "certification authority",
+        "adverse": true
+      },
+      {
+        "code": "key_compromise",
+        "signed_by": "certification authority",
+        "adverse": false
+      },
+      {
+        "code": "misissuance",
+        "signed_by": "certification authority",
+        "adverse": false
+      },
+      {
+        "code": "operator_failure_to_act",
+        "signed_by": "the certification authority that certified the operator's minting key, or a court or dispute body",
+        "adverse": true
+      },
+      {
+        "code": "operator_stop_reversed",
+        "signed_by": "the operator, or a court or dispute body",
+        "adverse": "only when a court or dispute body found the stop unjustified"
+      }
+    ]
+  },
+  "workflow_participation": {
+    "source": "Requirement 14",
+    "values": [
+      "alone_only",
+      "member",
+      "coordinator",
+      "coordinator_of_coordinators"
+    ]
+  },
+  "consent_kinds": {
+    "source": "3.4; requirements 1 and 14; 5.4.3; Appendix G.8",
+    "values": [
+      "delegation",
+      "mandate",
+      "operator_appointment"
+    ]
+  },
+  "abuse_report_kinds": {
+    "source": "5.5. Each report names its kind from a published list, which sectors and standards bodies can extend.",
+    "values": [
+      "misrepresentation_at_the_door",
+      "recognized_automated_attack",
+      "acting_outside_stated_limits",
+      "activity_ordered_stopped"
+    ]
+  },
+  "person_legal_name_bases": {
+    "source": "3.8; Table 11",
+    "values": [
+      "tax",
+      "health_care",
+      "government_services",
+      "restricted_party_screening",
+      "other_law"
+    ]
+  },
+  "relay_confirmation": {
+    "source": "5.5",
+    "values": [
+      "insurer",
+      "agent_or_broker",
+      "not_confirmed"
+    ]
+  },
+  "profile_parameters": {
+    "source": "Values the paper fixes for the shared core. A parameter marked default may be replaced by a country or a sector that publishes its own profile (Appendix E; Appendix G).",
+    "badge_validity": {
+      "value": "about one day",
+      "source": "5.4.1"
+    },
+    "declaration_signs_over": {
+      "value": [
+        "@method",
+        "@target-uri",
+        "created",
+        "nonce"
+      ],
+      "source": "Requirement 9; 5.4.4; Appendix E.4"
+    },
+    "deal_fingerprint": {
+      "value": "SHA-256 over the deal in the JSON Canonicalization Scheme (RFC 8785)",
+      "source": "Table 10"
+    },
+    "deal_timestamps": {
+      "value": 2,
+      "rule": "from listed timestamp services run by different operators; the counterparty obtains at least one itself",
+      "source": "5.4.6"
+    },
+    "log_proof_at_commitment": {
+      "value": "two logs run by different operators, or one log whose checkpoint a quorum of listed witnesses cosigned",
+      "default": true,
+      "source": "5.4.6; Appendix E.3, item 7"
+    },
+    "sealed_code_salt_bits": {
+      "value": 512,
+      "source": "5.4.6"
+    },
+    "nickname_bits": {
+      "value": 128,
+      "source": "Appendix G.4"
+    },
+    "anchor_key_change_wait": {
+      "value": "P7D",
+      "source": "Requirement 6; 5.4.7"
+    },
+    "ceiling_raise_wait": {
+      "value": "P7D",
+      "source": "Requirement 11; 5.5; Appendix G.3"
+    },
+    "relay_maximum_age": {
+      "source": "3.8; 5.4.7; Appendix E.3, item 6",
+      "default": true,
+      "rule": "One day for facts that can change on any day, such as a licence or registration in force, good standing or insurance in force; one year for facts that rarely change, such as a registration date, legal form or registered name. A sector that publishes its own profile sets its own values under the rules and regulations that apply to it.",
+      "values": {
+        "changes_on_any_day": "P1D",
+        "rarely_changes": "P1Y"
+      }
+    },
+    "person_status_push": {
+      "value": false,
+      "source": "Requirement 6; Table 11"
+    }
+  }
+}

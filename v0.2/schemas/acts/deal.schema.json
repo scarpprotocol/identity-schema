@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/acts/deal.schema.json",
+  "title": "A deal (3.4; requirement 11; 5.4.8; Appendix G.6)",
+  "description": "Any agreement, paid or not, including terms of use, data sharing and the acceptance of a task, and the deal's later records of change, completion or cancellation (3.4). The relying party sends the deal signed as its offer, and receives it signed by the principal's anchor key, or a refusal. Both parties sign the same object. Its fingerprint is SHA-256 over the object in the JSON Canonicalization Scheme (Table 10). The commitment carries two timestamps over the fingerprint, from listed services run by different operators (5.4.6).",
+  "type": "object",
+  "properties": {
+    "deal": {
+      "type": "object",
+      "properties": {
+        "act": {
+          "const": "deal",
+          "description": "Names the act, so that this signature can never be read as a consent (3.4)."
+        },
+        "record": {
+          "type": "string",
+          "enum": [
+            "formation",
+            "change",
+            "completion",
+            "cancellation"
+          ],
+          "description": "formation: the deal as made; change, completion or cancellation: a later record of it."
+        },
+        "deal_id": {
+          "type": "string",
+          "description": "Chosen by the party that makes the offer, unique for it."
+        },
+        "refers_to": {
+          "allOf": [
+            {
+              "$ref": "../common.schema.json#/$defs/Hash"
+            }
+          ],
+          "description": "For a change, completion or cancellation: the fingerprint of the deal as formed. A later record never names another later record."
+        },
+        "parties": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "type": "string",
+                "description": "offeror or acceptor; or joint_party, a further principal to a joint deal, which signs the same object with its own anchor key (5.6, Table 11, Sharing).",
+                "enum": [
+                  "offeror",
+                  "acceptor",
+                  "joint_party"
+                ]
+              },
+              "principal": {
+                "$ref": "../common.schema.json#/$defs/PrincipalRef",
+                "description": "The principal the deal binds."
+              },
+              "agent": {
+                "$ref": "../common.schema.json#/$defs/AgentRef",
+                "description": "The agent that acted for the principal, where one did."
+              }
+            },
+            "required": [
+              "role",
+              "principal"
+            ],
+            "additionalProperties": false
+          },
+          "description": "The parties to the deal, the offeror and the acceptor at least."
+        },
+        "terms": {
+          "type": "object",
+          "description": "The terms. This schema fixes no format for them."
+        },
+        "display_text": {
+          "type": "string",
+          "description": "For a deal with a person: the full text the person will see, with amounts and dates in fixed formats and without characters that reverse the direction of text (Appendix G.6, step 2)."
+        },
+        "forum": {
+          "allOf": [
+            {
+              "$ref": "../common.schema.json#/$defs/Forum"
+            }
+          ],
+          "description": "The forum that applies, chosen from those both sides accept (requirement 15)."
+        },
+        "principal_certifications": {
+          "type": "array",
+          "description": "Certifications that law makes authoritative when the principal gives them, such as a sales-tax exemption certificate, carried inside the deal the principal signs (requirement 8).",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "../common.schema.json#/$defs/CodeFromList",
+                "description": "The kind of certification, from a published list."
+              },
+              "content": {
+                "type": "string",
+                "description": "The text of the certification the principal gives."
+              }
+            },
+            "required": [
+              "kind",
+              "content"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "created_at": {
+          "$ref": "../common.schema.json#/$defs/Time",
+          "description": "When the party that made the offer wrote it. The timestamps, and not this field, prove when the deal was made."
+        },
+        "nonce": {
+          "type": "string",
+          "description": "A number used once, so that two deals on the same terms have different fingerprints."
+        }
+      },
+      "required": [
+        "act",
+        "record",
+        "deal_id",
+        "parties",
+        "terms",
+        "created_at",
+        "nonce"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "record": {
+            "const": "formation"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "refers_to"
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "refers_to"
+        ]
+      },
+      "description": "The deal itself. This is the object both parties sign."
+    },
+    "fingerprint": {
+      "$ref": "../common.schema.json#/$defs/Hash",
+      "description": "SHA-256 over the deal object in the JSON Canonicalization Scheme. Each side computes it for itself."
+    },
+    "signatures": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.schema.json#/$defs/Signature"
+      },
+      "minItems": 1,
+      "description": "The offeror's signature first. Both parties sign the same object (3.4; Appendix G.6, step 6)."
+    },
+    "timestamps": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.schema.json#/$defs/TimestampToken"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Two timestamps over the fingerprint, from listed services run by different operators. The counterparty obtains at least one of them itself (5.4.6). An offer that has not yet been accepted carries none."
+    }
+  },
+  "required": [
+    "deal",
+    "fingerprint",
+    "signatures"
+  ],
+  "additionalProperties": false
+}

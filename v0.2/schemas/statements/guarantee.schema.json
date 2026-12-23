@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/statements/guarantee.schema.json",
+  "title": "A guarantee tied to a negotiation, or naming the relying party (requirement 11)",
+  "description": "Signed by the bank that issues it. A relying party checks it at commitment as it checks any other statement (5.5).",
+  "allOf": [
+    {
+      "$ref": "../common.schema.json#/$defs/StatementBase"
+    }
+  ],
+  "properties": {
+    "vct": {
+      "const": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/vct/guarantee"
+    },
+    "principal": {
+      "$ref": "../common.schema.json#/$defs/PrincipalRef",
+      "description": "The principal whose payment is guaranteed."
+    },
+    "beneficiary": {
+      "type": "string",
+      "description": "The relying party the guarantee names."
+    },
+    "amount": {
+      "$ref": "../common.schema.json#/$defs/Money",
+      "description": "The amount the bank guarantees."
+    },
+    "rules": {
+      "type": "string",
+      "description": "The rules the guarantee is issued under, where it names them."
+    },
+    "negotiation_reference": {
+      "type": "string",
+      "description": "For a guarantee tied to a negotiation: the reference the beneficiary gave."
+    }
+  },
+  "required": [
+    "principal",
+    "beneficiary",
+    "amount"
+  ],
+  "unevaluatedProperties": false
+}

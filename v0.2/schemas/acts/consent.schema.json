@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/acts/consent.schema.json",
+  "title": "A consent (3.4; requirement 14; 5.4.3; 5.4.7; Appendix G.8)",
+  "description": "Authority given to a named party, signed with the anchor key of the principal that gives it. A withdrawal is a later record of the consent, signed with the principal's current anchor key. The custodian that signed the consent publishes its status. Consents are not logged (5.4.6).",
+  "type": "object",
+  "properties": {
+    "consent": {
+      "type": "object",
+      "properties": {
+        "act": {
+          "const": "consent",
+          "description": "Names the act, so that this signature can never be read as a deal (3.4)."
+        },
+        "record": {
+          "type": "string",
+          "enum": [
+            "grant",
+            "withdrawal"
+          ],
+          "description": "grant: the consent is given; withdrawal: a consent given earlier is withdrawn."
+        },
+        "consent_kind": {
+          "type": "string",
+          "enum": [
+            "delegation",
+            "mandate",
+            "operator_appointment"
+          ],
+          "description": "delegation: a hand-off of work under requirement 14; mandate: one party acting for another (requirement 1; Appendix G.8); operator_appointment: the organization's consent naming its operator, against which the authority issues the minting certificate (5.4.3)."
+        },
+        "consent_id": {
+          "type": "string",
+          "description": "Chosen by the giver, unique for the giver."
+        },
+        "refers_to": {
+          "allOf": [
+            {
+              "$ref": "../common.schema.json#/$defs/Hash"
+            }
+          ],
+          "description": "For a withdrawal: the fingerprint of the consent withdrawn."
+        },
+        "giver": {
+          "$ref": "../common.schema.json#/$defs/PrincipalRef",
+          "description": "The principal that gives the authority and whose anchor key signs."
+        },
+        "receiver": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "agent": {
+                  "$ref": "../common.schema.json#/$defs/AgentRef",
+                  "description": "The agent that receives the work."
+                }
+              },
+              "required": [
+                "agent"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "party": {
+                  "$ref": "../common.schema.json#/$defs/PrincipalRef",
+                  "description": "The party that may act for the giver."
+                }
+              },
+              "required": [
+                "party"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "operator": {
+                  "$ref": "../common.schema.json#/$defs/OrganizationRef",
+                  "description": "The operator the organization names."
+                }
+              },
+              "required": [
+                "operator"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "Who receives the authority: an agent for a hand-off of work, a party for a mandate, an operator for an organization's consent naming its operator. Required when the consent is given."
+        },
+        "task": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The task, or for a mandate its scope, as a list of items. A consent passed on names a subset of the items before it. Required for a hand-off and for a mandate."
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "../common.schema.json#/$defs/CodeFromList"
+          },
+          "description": "Which of the principal's data the receiver may use. A consent passed on names a subset of the items before it. Required for a hand-off."
+        },
+        "share_with": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "With whom the receiver may share them. A consent passed on names a subset of the items before it. Required for a hand-off."
+        },
+        "audience": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "For a mandate: the parties that may rely on it (Appendix G.8). Required for a mandate."
+        },
+        "expires_at": {
+          "$ref": "../common.schema.json#/$defs/Time",
+          "description": "When the consent ends by itself. Required for a hand-off and for a mandate."
+        },
+        "nonce": {
+          "type": "string",
+          "description": "A number used once."
+        },
+        "status": {
+          "$ref": "../common.schema.json#/$defs/StatusReference",
+          "description": "Where the custodian that signed the consent publishes whether it is still current (5.4.7). Required when the consent is given."
+        }
+      },
+      "required": [
+        "act",
+        "record",
+        "consent_kind",
+        "consent_id",
+        "giver",
+        "nonce"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "record": {
+                "const": "withdrawal"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "refers_to"
+            ]
+          },
+          "else": {
+            "required": [
+              "receiver",
+              "status"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "record": {
+                "const": "grant"
+              },
+              "consent_kind": {
+                "enum": [
+                  "delegation",
+                  "mandate"
+                ]
+              }
+            },
+            "required": [
+              "record",
+              "consent_kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "expires_at"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "record": {
+                "const": "grant"
+              },
+              "consent_kind": {
+                "const": "delegation"
+              }
+            },
+            "required": [
+              "record",
+              "consent_kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "task",
+              "data",
+              "share_with"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "record": {
+                "const": "grant"
+              },
+              "consent_kind": {
+                "const": "mandate"
+              }
+            },
+            "required": [
+              "record",
+              "consent_kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "task",
+              "audience"
+            ]
+          }
+        }
+      ],
+      "description": "The consent itself. This is the object that is signed."
+    },
+    "fingerprint": {
+      "$ref": "../common.schema.json#/$defs/Hash",
+      "description": "SHA-256 over the consent object in the JSON Canonicalization Scheme."
+    },
+    "signature": {
+      "$ref": "../common.schema.json#/$defs/Signature",
+      "description": "The signature of the giver's anchor key."
+    }
+  },
+  "required": [
+    "consent",
+    "fingerprint",
+    "signature"
+  ],
+  "additionalProperties": false
+}

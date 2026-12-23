@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/statements/licence.schema.json",
+  "title": "A licence or clearance (requirement 10)",
+  "description": "Signed by the regulator or other authority that granted it or, until it signs, a marked relay of its public register (requirement 10; 3.6). Asked of organizations and of persons who trade. Shown before negotiation, on request.",
+  "allOf": [
+    {
+      "$ref": "../common.schema.json#/$defs/StatementBase"
+    },
+    {
+      "properties": {
+        "principal": {
+          "$ref": "../common.schema.json#/$defs/TradingPrincipalRef"
+        }
+      }
+    }
+  ],
+  "properties": {
+    "vct": {
+      "const": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/vct/licence"
+    },
+    "principal": {
+      "$ref": "../common.schema.json#/$defs/PrincipalRef",
+      "description": "The principal that holds the licence or clearance."
+    },
+    "licence_kind": {
+      "type": "string",
+      "enum": [
+        "licence",
+        "clearance"
+      ],
+      "description": "Whether this is a licence or a security clearance."
+    },
+    "authority": {
+      "type": "string",
+      "description": "The regulator or other authority that granted it."
+    },
+    "activity": {
+      "$ref": "../common.schema.json#/$defs/CodeFromList",
+      "description": "The activity it allows, from a published list."
+    },
+    "licence_identifier": {
+      "type": "string",
+      "description": "Its number in the authority's register, where it has one."
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Conditions the authority attached, such as a bond a regulator requires (requirement 11)."
+    }
+  },
+  "required": [
+    "principal",
+    "licence_kind",
+    "authority",
+    "activity"
+  ],
+  "unevaluatedProperties": false
+}

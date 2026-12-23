@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/statements/assurance.schema.json",
+  "title": "Money reserved for the relying party, or a credit decision (requirement 11)",
+  "description": "Signed by the party that holds the money or takes the credit risk. Shown at commitment. Which assurance a deal needs is the relying party's decision; how money is reserved and moved belongs to the settlement layer (requirement 11).",
+  "allOf": [
+    {
+      "$ref": "../common.schema.json#/$defs/StatementBase"
+    }
+  ],
+  "properties": {
+    "vct": {
+      "const": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/vct/assurance"
+    },
+    "principal": {
+      "$ref": "../common.schema.json#/$defs/PrincipalRef",
+      "description": "The principal whose payment is assured."
+    },
+    "assurance_kind": {
+      "type": "string",
+      "enum": [
+        "funds_reserved",
+        "credit_approved"
+      ],
+      "description": "funds_reserved: the money is held for the beneficiary; credit_approved: the signer takes the credit risk."
+    },
+    "beneficiary": {
+      "type": "string",
+      "description": "The relying party that may rely on the assurance."
+    },
+    "amount": {
+      "$ref": "../common.schema.json#/$defs/Money",
+      "description": "The amount reserved or approved."
+    }
+  },
+  "required": [
+    "principal",
+    "assurance_kind",
+    "beneficiary",
+    "amount"
+  ],
+  "unevaluatedProperties": false
+}

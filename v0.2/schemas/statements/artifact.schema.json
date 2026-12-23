@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/statements/artifact.schema.json",
+  "title": "What the participant runs (requirement 5)",
+  "description": "Signed by the producer. The participant's model, firmware or software is identified by a cryptographic hash of the exact artifact, including the configuration that shapes its behavior. A certification names that hash, not a version label, because a label can be reused for a different build (requirement 5). Shown before negotiation.",
+  "allOf": [
+    {
+      "$ref": "../common.schema.json#/$defs/StatementBase"
+    }
+  ],
+  "properties": {
+    "vct": {
+      "const": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/vct/artifact"
+    },
+    "artifact_hash": {
+      "$ref": "../common.schema.json#/$defs/Hash",
+      "description": "The hash of the exact artifact, with the configuration that shapes its behavior."
+    },
+    "artifact_kind": {
+      "type": "string",
+      "enum": [
+        "model",
+        "firmware",
+        "software"
+      ],
+      "description": "Whether the artifact is a model, firmware or software."
+    },
+    "producer": {
+      "$ref": "../common.schema.json#/$defs/OrganizationRef",
+      "description": "The organization that produced the artifact and signs this statement."
+    },
+    "name": {
+      "type": "string",
+      "description": "The name the producer gives the artifact. For information only."
+    },
+    "version_label": {
+      "type": "string",
+      "description": "Informative only. It identifies nothing; the hash does."
+    }
+  },
+  "required": [
+    "artifact_hash",
+    "artifact_kind",
+    "producer"
+  ],
+  "unevaluatedProperties": false
+}

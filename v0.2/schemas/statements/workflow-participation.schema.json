@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/statements/workflow-participation.schema.json",
+  "title": "Participation in work shared among agents (requirement 14)",
+  "description": "Signed by the certification authority from the record of the enrollment: whether the principal allows its agent to work only alone, to join work shared among agents as a member, or to coordinate other agents or other coordinators. A certification that the agent was tested for its role is a separate statement (certification, workflow_role). Shown before negotiation.",
+  "allOf": [
+    {
+      "$ref": "../common.schema.json#/$defs/StatementBase"
+    }
+  ],
+  "properties": {
+    "vct": {
+      "const": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/vct/workflow-participation"
+    },
+    "principal": {
+      "$ref": "../common.schema.json#/$defs/PrincipalRef",
+      "description": "The principal this statement is about."
+    },
+    "participation": {
+      "type": "string",
+      "enum": [
+        "alone_only",
+        "member",
+        "coordinator",
+        "coordinator_of_coordinators"
+      ],
+      "description": "What the principal allows: to work only alone, to join as a member, to coordinate other agents, or to coordinate other coordinators."
+    }
+  },
+  "required": [
+    "principal",
+    "participation"
+  ],
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/statements/record-counts.schema.json",
+  "title": "Counts of the principal's deals (requirement 3)",
+  "description": "Signed by the custodian of the principal's anchor key, over a period it names, counting only deals it signed itself and leaving out deals with organizations under common control with the principal (requirement 3; 5.5). Where an organization holds its own key, the counts are its own statement. A count carries no judgment of either party, and the record computes no rates and no rating. Shown before negotiation.",
+  "allOf": [
+    {
+      "$ref": "../common.schema.json#/$defs/StatementBase"
+    },
+    {
+      "properties": {
+        "principal": {
+          "$ref": "../common.schema.json#/$defs/TradingPrincipalRef"
+        }
+      }
+    }
+  ],
+  "properties": {
+    "vct": {
+      "const": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/vct/record-counts"
+    },
+    "principal": {
+      "$ref": "../common.schema.json#/$defs/PrincipalRef",
+      "description": "The principal whose deals are counted."
+    },
+    "period": {
+      "$ref": "../common.schema.json#/$defs/Period",
+      "description": "The period the counts are for."
+    },
+    "signed_by_principal_itself": {
+      "type": "boolean",
+      "description": "True where the organization holds its own anchor key, so the counts are its own statement, which a relying party may use only to refuse (requirement 3; Appendix E.1). The verifier also compares the signer with the principal."
+    },
+    "deals_formed": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "How many deals were formed."
+    },
+    "deals_completed": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "How many deals were completed."
+    },
+    "distinct_counterparties": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "With how many different counterparties."
+    },
+    "share_counterparties_registered_under_12_months": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "The share of those counterparties registered less than twelve months ago, from 0 to 1."
+    },
+    "largest_completed_deal": {
+      "$ref": "../common.schema.json#/$defs/Money",
+      "description": "The value of the largest completed deal, where one was completed."
+    },
+    "witnessed_completed_deals": {
+      "type": "object",
+      "description": "Defined, not required. Completed deals marked as witnessed by a party outside the deal: a bank's record of the payment or a carrier's record of the delivery, naming the deal by its fingerprint (requirement 3).",
+      "properties": {
+        "payment": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "How many had their payment witnessed."
+        },
+        "delivery": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "How many had their delivery witnessed."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "principal",
+    "period",
+    "signed_by_principal_itself",
+    "deals_formed",
+    "deals_completed",
+    "distinct_counterparties",
+    "share_counterparties_registered_under_12_months"
+  ],
+  "unevaluatedProperties": false
+}

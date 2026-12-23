@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/statements/dispute-forums.schema.json",
+  "title": "The courts and dispute bodies the principal accepts (requirement 15)",
+  "description": "Signed by the certification authority from the record of the enrollment. It binds no one by itself; the deal names the forum that applies and the principal's anchor key signs it. A change is entered in the record and a new statement replaces the old, which is withdrawn (requirement 15). A person acting privately shows none. Shown before negotiation, on request.",
+  "allOf": [
+    {
+      "$ref": "../common.schema.json#/$defs/StatementBase"
+    },
+    {
+      "properties": {
+        "principal": {
+          "$ref": "../common.schema.json#/$defs/TradingPrincipalRef"
+        }
+      }
+    }
+  ],
+  "properties": {
+    "vct": {
+      "const": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/vct/dispute-forums"
+    },
+    "principal": {
+      "$ref": "../common.schema.json#/$defs/PrincipalRef",
+      "description": "The principal this statement is about."
+    },
+    "forums": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.schema.json#/$defs/Forum"
+      },
+      "description": "The courts and dispute bodies the principal accepts. The deal names the one that applies."
+    }
+  },
+  "required": [
+    "principal",
+    "forums"
+  ],
+  "unevaluatedProperties": false
+}

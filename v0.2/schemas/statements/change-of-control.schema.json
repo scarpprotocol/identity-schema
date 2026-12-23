@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/statements/change-of-control.schema.json",
+  "title": "The date of the organization's last change of control (requirement 3; 5.3)",
+  "description": "Signed by the register that holds the date, or relayed from it, and otherwise stated by the certification authority as a substitute. Never names those in control. The date is neutral and never an adverse mark. Shown before negotiation.",
+  "allOf": [
+    {
+      "$ref": "../common.schema.json#/$defs/StatementBase"
+    },
+    {
+      "properties": {
+        "principal": {
+          "$ref": "../common.schema.json#/$defs/OrganizationRef"
+        }
+      }
+    }
+  ],
+  "properties": {
+    "vct": {
+      "const": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/vct/change-of-control"
+    },
+    "principal": {
+      "$ref": "../common.schema.json#/$defs/PrincipalRef",
+      "description": "The organization this statement is about."
+    },
+    "value": {
+      "description": "One of the values 5.3 lists: a date labelled with its kind, or a fixed statement.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "date",
+              "description": "The register holds a date."
+            },
+            "date": {
+              "$ref": "../common.schema.json#/$defs/Date",
+              "description": "The date of the last recorded change."
+            },
+            "basis": {
+              "type": "string",
+              "enum": [
+                "control",
+                "registered_shareholders"
+              ],
+              "description": "Whether the register records control or registered shareholders. A date for registered shareholders is the weaker kind."
+            },
+            "immediate_holder_only": {
+              "type": "boolean",
+              "description": "True where the register records only the direct holder."
+            }
+          },
+          "required": [
+            "kind",
+            "date",
+            "basis",
+            "immediate_holder_only"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "no_change_recorded_since_registration",
+              "description": "The register records control and shows no change since the organization was registered."
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "Shown together with a substitute value.",
+          "properties": {
+            "kind": {
+              "const": "register_does_not_record_control",
+              "description": "The register does not record control. Shown together with a substitute."
+            },
+            "substitute": {
+              "$ref": "#/$defs/Substitute",
+              "description": "The date the certification authority states in its place."
+            }
+          },
+          "required": [
+            "kind",
+            "substitute"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "$ref": "#/$defs/Substitute"
+        }
+      ]
+    }
+  },
+  "required": [
+    "principal",
+    "value"
+  ],
+  "unevaluatedProperties": false,
+  "$defs": {
+    "Substitute": {
+      "type": "object",
+      "description": "Stated by the certification authority and labelled as a substitute for a change of control: the date the enrolled signing officer last changed, or that it has not changed since enrollment on a date.",
+      "properties": {
+        "kind": {
+          "const": "signing_officer_substitute",
+          "description": "Marks the value as a substitute for a change of control."
+        },
+        "signing_officer_changed_on": {
+          "$ref": "../common.schema.json#/$defs/Date",
+          "description": "The date the enrolled signing officer last changed."
+        },
+        "no_change_since_enrollment_on": {
+          "$ref": "../common.schema.json#/$defs/Date",
+          "description": "The date of the enrollment, since which the signing officer has not changed."
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "signing_officer_changed_on"
+          ]
+        },
+        {
+          "required": [
+            "no_change_since_enrollment_on"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    }
+  }
+}

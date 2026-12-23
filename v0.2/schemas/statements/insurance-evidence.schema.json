@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/statements/insurance-evidence.schema.json",
+  "title": "Evidence of insurance coverage (requirement 13)",
+  "description": "Signed by the insurer or, until insurers sign, a marked relay of its certificate. It tells the relying party whether to go on and gives it no right to be paid; it refers to the insurer's undertaking toward the relying party where one exists (requirement 13; 5.5). Short-lived. Asked of organizations and of persons who trade. Shown before negotiation or at commitment, on request.",
+  "allOf": [
+    {
+      "$ref": "../common.schema.json#/$defs/StatementBase"
+    },
+    {
+      "properties": {
+        "principal": {
+          "$ref": "../common.schema.json#/$defs/TradingPrincipalRef"
+        }
+      }
+    }
+  ],
+  "properties": {
+    "vct": {
+      "const": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/vct/insurance-evidence"
+    },
+    "principal": {
+      "$ref": "../common.schema.json#/$defs/PrincipalRef",
+      "description": "The insured principal."
+    },
+    "insurer": {
+      "type": "string",
+      "description": "The insurer that provides the coverage."
+    },
+    "coverage_type": {
+      "$ref": "../common.schema.json#/$defs/CodeFromList",
+      "description": "The type of coverage, from a published list."
+    },
+    "limit": {
+      "$ref": "../common.schema.json#/$defs/Money",
+      "description": "The limit of the coverage."
+    },
+    "limit_is_shared_aggregate": {
+      "type": "boolean",
+      "description": "True where the limit is one sum that every claimant shares."
+    },
+    "territory": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.schema.json#/$defs/Jurisdiction"
+      },
+      "minItems": 1,
+      "description": "Where the policy applies."
+    },
+    "policy_period": {
+      "$ref": "../common.schema.json#/$defs/Period",
+      "description": "How long the policy applies."
+    },
+    "agent_actions": {
+      "type": "string",
+      "enum": [
+        "covered",
+        "excluded"
+      ],
+      "description": "Whether losses arising from the agent's own actions are covered or excluded."
+    },
+    "undertaking": {
+      "type": "object",
+      "description": "Coverage the relying party can claim, made through the policy itself.",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "additional_insured_endorsement",
+            "direct_claim_right"
+          ],
+          "description": "An endorsement that names the relying party as an additional insured, or a right to claim directly against the insurer."
+        },
+        "reference": {
+          "type": "string",
+          "description": "Identifies the endorsement, or the law that gives the direct claim."
+        }
+      },
+      "required": [
+        "kind",
+        "reference"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "principal",
+    "insurer",
+    "coverage_type",
+    "limit",
+    "limit_is_shared_aggregate",
+    "territory",
+    "policy_period",
+    "agent_actions"
+  ],
+  "unevaluatedProperties": false
+}

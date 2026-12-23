@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/statements/partnership.schema.json",
+  "title": "A partnership without legal personality (Appendix G.8)",
+  "description": "Shown in the folder of each partner who signs for the partnership, acting with the trader face: its trading name, its register entry where one exists, and the partners who may sign for it. A deal that needs two partners is a joint deal. The paper does not name the signer of this statement; this draft leaves it open.",
+  "allOf": [
+    {
+      "$ref": "../common.schema.json#/$defs/StatementBase"
+    },
+    {
+      "properties": {
+        "principal": {
+          "$ref": "../common.schema.json#/$defs/PersonTraderRef"
+        }
+      }
+    }
+  ],
+  "properties": {
+    "vct": {
+      "const": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/vct/partnership"
+    },
+    "principal": {
+      "$ref": "../common.schema.json#/$defs/PrincipalRef",
+      "description": "The partner who signs for the partnership, named by the trader face."
+    },
+    "trading_name": {
+      "type": "string",
+      "description": "The name under which the partnership trades."
+    },
+    "register_entry": {
+      "type": "string",
+      "description": "The partnership's entry in a register, where one exists."
+    },
+    "signing_partners": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "The partners who may sign for the partnership."
+    }
+  },
+  "required": [
+    "principal",
+    "trading_name",
+    "signing_partners"
+  ],
+  "unevaluatedProperties": false
+}

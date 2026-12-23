@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/acts/consent-chain.schema.json",
+  "title": "A chain of consents (requirement 14; Appendix E.8)",
+  "description": "The consents behind delegated work, in order, the first given by the original principal. Each consent after the first is signed with the anchor key of the principal of the agent that the consent before it names, and gives no more of the task, the data or the sharing than the one before it. A chain carries no authority to commit.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "$ref": "consent.schema.json"
+  }
+}

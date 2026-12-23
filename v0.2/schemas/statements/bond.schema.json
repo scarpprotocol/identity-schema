@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/statements/bond.schema.json",
+  "title": "A surety's bond statement under a bonded-floor program (requirement 11)",
+  "description": "Signed by the surety. The bond pays only when the committed principal fails to pay a final award made under requirement 15, never pays a claimant linked to the principal or under common control with it, and is shared pro rata within a fixed claim window. Its statement marks the sum as one a relying party may rely on, up to that amount, for that trigger (requirement 11).",
+  "allOf": [
+    {
+      "$ref": "../common.schema.json#/$defs/StatementBase"
+    }
+  ],
+  "properties": {
+    "vct": {
+      "const": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/vct/bond"
+    },
+    "principal": {
+      "$ref": "../common.schema.json#/$defs/PrincipalRef",
+      "description": "The committed principal, which is the principal of the bond."
+    },
+    "sponsor": {
+      "type": "string",
+      "description": "The program's sponsor, the bond's obligee."
+    },
+    "arranged_by": {
+      "type": "string",
+      "description": "The party that arranged the bond, such as an operator, where there was one."
+    },
+    "total": {
+      "$ref": "../common.schema.json#/$defs/Money",
+      "description": "The full sum of the bond."
+    },
+    "shared_by_all_claimants": {
+      "const": true,
+      "description": "All claimants share the one sum."
+    },
+    "per_claim_cap": {
+      "$ref": "../common.schema.json#/$defs/Money",
+      "description": "The most the bond pays on one claim."
+    },
+    "other_bonds_can_reduce_sum": {
+      "type": "boolean",
+      "description": "Whether claims on other principals' bonds can reduce this sum."
+    },
+    "claim_window": {
+      "type": "string",
+      "description": "The fixed claim window the program sets, as an ISO 8601 duration or interval."
+    },
+    "trigger": {
+      "const": "unpaid_final_award",
+      "description": "The bond pays when the principal fails to pay a final award made under requirement 15."
+    },
+    "amount_remaining": {
+      "$ref": "../common.schema.json#/$defs/Money",
+      "description": "What is left of the sum, where the surety provides it."
+    },
+    "reliance_up_to": {
+      "$ref": "../common.schema.json#/$defs/Money",
+      "description": "The amount a relying party may rely on, for that trigger."
+    }
+  },
+  "required": [
+    "principal",
+    "sponsor",
+    "total",
+    "shared_by_all_claimants",
+    "per_claim_cap",
+    "other_bonds_can_reduce_sum",
+    "claim_window",
+    "trigger",
+    "reliance_up_to"
+  ],
+  "unevaluatedProperties": false
+}

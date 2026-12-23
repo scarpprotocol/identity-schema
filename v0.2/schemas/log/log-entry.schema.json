@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/log/log-entry.schema.json",
+  "title": "An entry in the public log for a statement, a key change or a tracing (5.4.6; 5.4.7; 5.5)",
+  "description": "Each issuer writes its own items into the logs. Certificates are logged whole, as on the web, and are not described here. For a statement, the entry shows who issued it, its kind, whom it names and when it was issued, with a hash of the signed statement; it never shows what the statement says. An entry about a person names a sealed code with its own salt.",
+  "type": "object",
+  "properties": {
+    "entry_kind": {
+      "type": "string",
+      "enum": [
+        "statement",
+        "anchor_key_change",
+        "operator_change",
+        "nickname_traced",
+        "number_reassigned"
+      ],
+      "description": "What the entry records."
+    },
+    "issuer": {
+      "type": "string",
+      "description": "Who wrote the entry: the issuer of the item, or the party that traced a nickname."
+    },
+    "names": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "registry_identifier": {
+              "$ref": "../common.schema.json#/$defs/RegistryIdentifier",
+              "description": "The organization's number in its register."
+            },
+            "lei": {
+              "type": "string",
+              "description": "The organization's Legal Entity Identifier, where it has one."
+            }
+          },
+          "required": [
+            "registry_identifier"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "sealed_code": {
+              "$ref": "../common.schema.json#/$defs/Base64url",
+              "description": "A code with its own fresh salt, so that two entries about the same person cannot be linked."
+            }
+          },
+          "required": [
+            "sealed_code"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "description": "Whom the entry is about: an organization by its registry identifier, or a person by a sealed code."
+    },
+    "logged_at": {
+      "$ref": "../common.schema.json#/$defs/Time",
+      "description": "When the entry was written."
+    },
+    "statement_kind": {
+      "type": "string",
+      "description": "For a statement: its vct."
+    },
+    "issued_at": {
+      "$ref": "../common.schema.json#/$defs/Time",
+      "description": "For a statement: when it was issued."
+    },
+    "statement_hash": {
+      "$ref": "../common.schema.json#/$defs/Hash",
+      "description": "For a statement: the hash of the signed statement, so that a party can prove that this exact statement was logged."
+    },
+    "new_key_certificate": {
+      "$ref": "../common.schema.json#/$defs/Hash",
+      "description": "For a change of anchor key: the hash of the certificate for the new key."
+    },
+    "effective_at": {
+      "allOf": [
+        {
+          "$ref": "../common.schema.json#/$defs/Time"
+        }
+      ],
+      "description": "For a change of an organization's anchor key: at least seven days after the entry, unless the vetted contact confirms it sooner. For a person's change of operator, one entry for all the person's site keys: seven days after the entry, cancellable until then, or at once where the former operator has failed or will not cooperate and the person was vetted again (5.4.7; Appendix G.7)."
+    },
+    "traced_by": {
+      "type": "string",
+      "description": "For a tracing: who traced the nickname. The order, its legal basis, what was revealed and to whom stay in the resolution record."
+    }
+  },
+  "required": [
+    "entry_kind",
+    "issuer",
+    "names",
+    "logged_at"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "entry_kind": {
+            "const": "statement"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "statement_kind",
+          "issued_at",
+          "statement_hash"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "entry_kind": {
+            "const": "anchor_key_change"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "new_key_certificate",
+          "effective_at"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "entry_kind": {
+            "const": "operator_change"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "effective_at"
+        ],
+        "properties": {
+          "names": {
+            "required": [
+              "sealed_code"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "entry_kind": {
+            "const": "nickname_traced"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "traced_by"
+        ]
+      }
+    }
+  ]
+}

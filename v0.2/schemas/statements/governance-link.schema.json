@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/statements/governance-link.schema.json",
+  "title": "That a named governance system governs the agent (requirement 2)",
+  "description": "Signed by a certifier competent to state the link, which names the governance system's version and the deployment it governs. The operator's or the principal's own statement never establishes it (requirement 2; Appendix E.5). Shown before negotiation.",
+  "allOf": [
+    {
+      "$ref": "../common.schema.json#/$defs/StatementBase"
+    }
+  ],
+  "properties": {
+    "vct": {
+      "const": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/vct/governance-link"
+    },
+    "principal": {
+      "$ref": "../common.schema.json#/$defs/PrincipalRef",
+      "description": "The principal the governed agent acts for."
+    },
+    "governance_system": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name."
+        },
+        "version": {
+          "type": "string",
+          "description": "Its version."
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false,
+      "description": "The governance system that governs the deployment."
+    },
+    "deployment": {
+      "type": "string",
+      "description": "Identifies the deployment the system governs."
+    },
+    "agents": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.schema.json#/$defs/AgentRef"
+      },
+      "description": "The agents the certifier names, where it names them."
+    },
+    "certifier_standing": {
+      "type": "string",
+      "description": "The accreditation or designation behind the certifier (5.2)."
+    },
+    "scheme": {
+      "type": "string",
+      "description": "The published scheme the certifier worked under."
+    },
+    "period": {
+      "$ref": "../common.schema.json#/$defs/Period",
+      "description": "How long the certifier's statement lasts."
+    }
+  },
+  "required": [
+    "principal",
+    "governance_system",
+    "deployment",
+    "certifier_standing",
+    "scheme",
+    "period"
+  ],
+  "unevaluatedProperties": false
+}

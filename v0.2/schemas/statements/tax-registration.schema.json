@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/statements/tax-registration.schema.json",
+  "title": "A tax registration and classification (requirement 8)",
+  "description": "Signed by the tax authority or, until it signs, a time-stamped relay of its online check (requirement 8; 3.6). Shown before negotiation or at commitment, on request.",
+  "allOf": [
+    {
+      "$ref": "../common.schema.json#/$defs/StatementBase"
+    }
+  ],
+  "properties": {
+    "vct": {
+      "const": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/vct/tax-registration"
+    },
+    "principal": {
+      "$ref": "../common.schema.json#/$defs/PrincipalRef",
+      "description": "The principal that is registered."
+    },
+    "jurisdiction": {
+      "$ref": "../common.schema.json#/$defs/Jurisdiction",
+      "description": "Where the principal is registered for tax."
+    },
+    "tax_authority": {
+      "type": "string",
+      "description": "Identifies the tax authority entitled to the tax, in a form that lets the authority's own credentials be verified."
+    },
+    "registration_identifier": {
+      "type": "string",
+      "description": "The principal's number with that authority."
+    },
+    "classification": {
+      "$ref": "../common.schema.json#/$defs/CodeFromList",
+      "description": "The principal's tax classification, from a published list."
+    },
+    "attributed_to_principal": {
+      "type": "boolean",
+      "description": "Whether tax is attributed to the principal when the participant acts for it."
+    }
+  },
+  "required": [
+    "principal",
+    "jurisdiction",
+    "tax_authority",
+    "registration_identifier"
+  ],
+  "unevaluatedProperties": false
+}

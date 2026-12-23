@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/log/tracing-totals.schema.json",
+  "title": "Yearly totals of nicknames traced (5.4.6)",
+  "description": "Signed and logged by each party that can trace persons, at least once a year: how many nicknames it traced, and under which kind of legal basis. Where a law limits what may be published about orders, the totals follow that law.",
+  "allOf": [
+    {
+      "$ref": "../common.schema.json#/$defs/StatementBase"
+    }
+  ],
+  "properties": {
+    "vct": {
+      "const": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/vct/tracing-totals"
+    },
+    "party": {
+      "type": "string",
+      "description": "The certification authority or operator that reports."
+    },
+    "period": {
+      "$ref": "../common.schema.json#/$defs/Period",
+      "description": "The period the totals are for."
+    },
+    "totals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "legal_basis_kind": {
+            "$ref": "../common.schema.json#/$defs/CodeFromList",
+            "description": "The kind of legal basis, from a published list."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How many nicknames were traced on that basis."
+          }
+        },
+        "required": [
+          "legal_basis_kind",
+          "count"
+        ],
+        "additionalProperties": false
+      },
+      "description": "One total for each kind of legal basis."
+    }
+  },
+  "required": [
+    "party",
+    "period",
+    "totals"
+  ],
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/statements/person-legal-name.schema.json",
+  "title": "A person's legal name (Table 11; Appendix G.5, step 6; Appendix G.6, steps 1 and 7)",
+  "description": "Issued by the certification authority, or relayed from another issuer. For a person acting privately, it is shown only where a law requires the name, for one site, once the person approves its release on the authority's display, and it names the site certificate's sealed code, never the enrollment number. For a person who trades, it is shown before negotiation, on request, with the identifier under which the person trades, and it names the trader face's enrollment number.",
+  "allOf": [
+    {
+      "$ref": "../common.schema.json#/$defs/StatementBase"
+    },
+    {
+      "properties": {
+        "principal": {
+          "$ref": "../common.schema.json#/$defs/PersonRef"
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "principal": {
+            "properties": {
+              "face": {
+                "const": "private"
+              }
+            },
+            "required": [
+              "face"
+            ]
+          }
+        },
+        "required": [
+          "principal"
+        ]
+      },
+      "then": {
+        "required": [
+          "legal_basis",
+          "law"
+        ],
+        "not": {
+          "required": [
+            "trader_identifier"
+          ]
+        }
+      }
+    }
+  ],
+  "properties": {
+    "vct": {
+      "const": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/vct/person-legal-name"
+    },
+    "principal": {
+      "$ref": "../common.schema.json#/$defs/PrincipalRef",
+      "description": "The person this statement is about."
+    },
+    "legal_name": {
+      "type": "string",
+      "description": "The person's legal name."
+    },
+    "legal_basis": {
+      "type": "string",
+      "enum": [
+        "tax",
+        "health_care",
+        "government_services",
+        "restricted_party_screening",
+        "other_law"
+      ],
+      "description": "For a person acting privately: the kind of law that requires the name. Required in that case."
+    },
+    "law": {
+      "type": "string",
+      "description": "The law that requires the name. Required for a person acting privately."
+    },
+    "trader_identifier": {
+      "allOf": [
+        {
+          "$ref": "../common.schema.json#/$defs/RegistryIdentifier"
+        }
+      ],
+      "description": "For a person who trades: the identifier under which they trade, with the register that issued it, where they have one."
+    }
+  },
+  "required": [
+    "principal",
+    "legal_name"
+  ],
+  "unevaluatedProperties": false
+}

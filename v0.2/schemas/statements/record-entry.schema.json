@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/statements/record-entry.schema.json",
+  "title": "An entry in the principal's record (requirement 3)",
+  "description": "Signed by the body competent to make the decision behind it, and logged under whom it names (requirement 3; 5.4.6). A decision enters only after its source has made it public. An entry says only what its source has published; a reversed decision is marked as reversed, and a withdrawn one is revoked (5.5). Shown before negotiation, for organizations and for persons who trade.",
+  "allOf": [
+    {
+      "$ref": "../common.schema.json#/$defs/StatementBase"
+    },
+    {
+      "if": {
+        "properties": {
+          "entry_kind": {
+            "enum": [
+              "certification_granted",
+              "certification_withdrawn",
+              "licence_withdrawn",
+              "penalty_imposed",
+              "dispute_decided",
+              "misrepresentation_finding",
+              "operator_failure_to_act"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "published_decision"
+        ]
+      }
+    },
+    {
+      "properties": {
+        "principal": {
+          "$ref": "../common.schema.json#/$defs/TradingPrincipalRef"
+        }
+      }
+    }
+  ],
+  "properties": {
+    "vct": {
+      "const": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/vct/record-entry"
+    },
+    "principal": {
+      "$ref": "../common.schema.json#/$defs/PrincipalRef",
+      "description": "The principal whose record this entry belongs to."
+    },
+    "entry_kind": {
+      "type": "string",
+      "enum": [
+        "enrollment",
+        "anchor_key_change",
+        "certification_granted",
+        "certification_withdrawn",
+        "licence_withdrawn",
+        "penalty_imposed",
+        "dispute_decided",
+        "misrepresentation_finding",
+        "key_compromise",
+        "misissuance",
+        "operator_failure_to_act",
+        "operator_stop_reversed"
+      ],
+      "description": "See registries/registries.json, record_entry_kinds. Only a finding of misrepresentation and a decision against the principal by a competent body are adverse; a key compromise and a misissuance are neutral (requirement 3). The two operator kinds belong to an operator's own record (5.5)."
+    },
+    "adverse": {
+      "type": "boolean",
+      "description": "Whether the entry counts against the principal, by the rule stated at entry_kind."
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "for_principal",
+        "against_principal"
+      ],
+      "description": "For a decided dispute."
+    },
+    "bad_faith_finding": {
+      "type": "boolean",
+      "description": "Where a dispute body found that a party acted in bad faith, the entry says so."
+    },
+    "event_at": {
+      "allOf": [
+        {
+          "$ref": "../common.schema.json#/$defs/Time"
+        }
+      ],
+      "description": "When the decision or event took effect."
+    },
+    "published_decision": {
+      "allOf": [
+        {
+          "$ref": "../common.schema.json#/$defs/Uri"
+        }
+      ],
+      "description": "Where the source published the decision. Required for the kinds that record a decision."
+    },
+    "reversed": {
+      "type": "object",
+      "properties": {
+        "reversed_at": {
+          "$ref": "../common.schema.json#/$defs/Time",
+          "description": "When it was reversed."
+        },
+        "by": {
+          "type": "string",
+          "description": "The body that reversed it."
+        },
+        "published_decision": {
+          "$ref": "../common.schema.json#/$defs/Uri",
+          "description": "Where the reversal was published."
+        }
+      },
+      "required": [
+        "reversed_at",
+        "by"
+      ],
+      "additionalProperties": false,
+      "description": "Present only where the decision was reversed later."
+    }
+  },
+  "required": [
+    "principal",
+    "entry_kind",
+    "adverse",
+    "event_at"
+  ],
+  "unevaluatedProperties": false
+}
