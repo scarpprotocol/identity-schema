@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/scarpprotocol/identity-schema/main/v0.2/schemas/statements/size-band.schema.json",
   "title": "The size band of the deals the agent may make (requirement 11; Appendix E.9)",
-  "description": "Signed by the certification authority from the record of the enrollment: the lowest band that contains the per-deal ceiling. The statement names the band, never the ceiling. Nothing is relied on as money on its strength. Organizations only. Shown before negotiation.",
+  "description": "Signed by the certification authority from the record of the enrollment: the lowest band that contains the per-deal ceiling. Nothing is relied on as money on its strength. Organizations only. Shown before negotiation.",
   "allOf": [
     {
       "$ref": "../common.schema.json#/$defs/StatementBase"

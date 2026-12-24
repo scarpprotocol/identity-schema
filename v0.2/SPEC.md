@@ -131,7 +131,7 @@ Statements about the participant itself, such as what it runs or what a certifie
 | `tax-registration` | A tax registration, the authority entitled to the tax, and the classification | The tax authority, or a relay of its online check | Before negotiation or at commitment, on request | Requirement 8 |
 | `agreement-kinds` | The kinds of agreement the agent may sign, from published lists, and the law of the consent | Certification authority, from the enrollment | Before negotiation, on request | Requirement 10 |
 | `licence` | A licence or a clearance for an activity | The regulator or authority that granted it, or a relay of its register | Before negotiation, on request | Requirement 10 |
-| `size-band` | The lowest of the five bands that contains the per-deal ceiling, in US dollars; never the ceiling | Certification authority, from the enrollment | Before negotiation | Requirement 11; Appendix E.9 |
+| `size-band` | The lowest of the five bands that contains the per-deal ceiling, in US dollars | Certification authority, from the enrollment | Before negotiation | Requirement 11; Appendix E.9 |
 | `bank-reference` | A bank's reference, given with the principal's consent; never money | The bank | Before negotiation, on request | Requirement 11 |
 | `guarantee` | A guarantee naming the relying party, or tied to a negotiation | The issuing bank | Before negotiation, on request, when tied to the negotiation; at commitment | Requirement 11; 5.5 |
 | `assurance` | Money reserved for the relying party, or a credit decision | The party that holds the money or takes the credit risk | At commitment | Requirement 11 |
@@ -161,7 +161,7 @@ The anchor key signs only three kinds of act, and each signature names its act: 
 
 For a deal with a person, the site signs its offer together with the full text the person will see, with amounts and dates in fixed formats and without characters that reverse the direction of text (Appendix G.6, step 2). On the site's own route, the site shows a short code taken from the fingerprint, and the operator's approval prompt shows the same code (Appendix G.6, step 4). *(proposed)* The short code is the first eight characters of the RFC 4648 base32 encoding of the fingerprint.
 
-**A refusal** (`refusal.schema.json`). It names the offer by its fingerprint and gives no reason (3.8).
+**A refusal** (`refusal.schema.json`). It names the offer by its fingerprint (3.8).
 
 **A consent** (`consent.schema.json`). Authority given to a named party, signed with the anchor key of the principal that gives it. Three kinds are defined: a hand-off of work under requirement 14, a mandate (requirement 1; Appendix G.8), and an organization's consent naming its operator (5.4.3). A hand-off names the receiving agent, the task, which of the principal's data the agent may use, with whom it may share them, the expiry and a number used once (requirement 14). *(proposed)* The task, the data and the sharing are each a list, and a consent passed on names a subset of each list in the consent before it, so that a verifier can check that it only narrows (Appendix E.8). A mandate names its audience, its scope as the list of tasks, its expiry and a number used once (Appendix G.8); an organization's consent naming its operator ends when the minting certificate is revoked (5.4.3). The custodian that signed it publishes its status (5.4.7). A withdrawal is a later record of the consent, signed with the principal's current anchor key. Consents are not logged (5.4.6).
 
